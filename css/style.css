@@ -2,17 +2,19 @@
    Chhatrapati PG — design tokens (premium pass)
    ========================================================================== */
 :root {
-  --ink: #4A1620;         /* deep maroon — dark surfaces, headings */
-  --brass: #C99A3D;       /* warm gold accent */
-  --brass-deep: #A17A2A;  /* gold hover / pressed */
-  --brass-tint: #F3E7C9;  /* pale gold wash for chips/icon backgrounds */
-  --ivory: #F7F3EA;       /* page background */
-  --charcoal: #2A2620;    /* body text, warm near-black */
-  --line: #E3DCC9;        /* hairline borders / dividers */
+  --ink: #242A5E;         /* deep royal indigo — dark surfaces, headings */
+  --brass: #6C4FA0;       /* rich purple accent (theme-varying — festivals/campaigns/months override this trio) */
+  --brass-deep: #533C7D;  /* purple hover / pressed */
+  --brass-tint: #ECE4F5;  /* pale purple wash for chips/icon backgrounds */
+  --ivory: #F7F8FA;       /* cool off-white page background */
+  --charcoal: #24262E;    /* body text, cool near-black */
+  --line: #E4E6ED;        /* hairline borders / dividers */
   --card: #FFFFFF;
-  --muted: #75705F;       /* secondary text */
+  --muted: #6B6F7D;       /* secondary text */
   --whatsapp: #3E8C5A;    /* dedicated WhatsApp-brand green, used only for WhatsApp CTAs */
   --whatsapp-deep: #2E6E45;
+  --gold-cta: #D4A94C;    /* constant — reserved ONLY for the most important CTAs, never theme-varying */
+  --gold-cta-deep: #B38A38;
 
   --font-display: 'Fraunces', serif;
   --font-body: 'Manrope', sans-serif;
@@ -25,15 +27,15 @@
      Tokens only — branding (ink/brass/ivory/fonts above) is untouched.
      Existing components adopt these gradually across the polish phases;
      nothing here is applied automatically just by existing. */
-  --shadow-sm: 0 2px 8px rgba(74,22,32,0.08);
-  --shadow-md: 0 12px 32px rgba(74,22,32,0.12), 0 2px 8px rgba(74,22,32,0.06);
-  --shadow-lg: 0 32px 72px rgba(74,22,32,0.18), 0 8px 24px rgba(74,22,32,0.09);
-  --shadow-glow: 0 0 48px rgba(201,154,61,0.30);
+  --shadow-sm: 0 2px 8px rgba(36,42,94,0.08);
+  --shadow-md: 0 12px 32px rgba(36,42,94,0.12), 0 2px 8px rgba(36,42,94,0.06);
+  --shadow-lg: 0 32px 72px rgba(36,42,94,0.18), 0 8px 24px rgba(36,42,94,0.09);
+  --shadow-glow: 0 0 48px rgba(108,79,160,0.30);
 
   --glass-bg: rgba(255,255,255,0.62);
   --glass-border: rgba(255,255,255,0.45);
   --glass-blur: 18px;
-  --glass-dark-bg: rgba(74,22,32,0.55);
+  --glass-dark-bg: rgba(36,42,94,0.55);
   --glass-dark-border: rgba(247,243,234,0.14);
 
   /* "Apple-style" smooth deceleration — used for reveals and premium hovers */
@@ -140,7 +142,7 @@ main > section {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   /* Graceful fallback for the handful of older browsers without backdrop-filter support */
   .glass { background: rgba(255,255,255,0.92); }
-  .glass-dark { background: rgba(74,22,32,0.88); }
+  .glass-dark { background: rgba(36,42,94,0.88); }
 }
 
 /* ---- buttons ---- */
@@ -156,8 +158,10 @@ main > section {
 .btn:hover { transform: translateY(-3px); }
 .btn:active { transform: translateY(-1px) scale(0.98); }
 .btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
-.btn--brass { background: var(--brass); color: var(--ink); box-shadow: var(--shadow-sm); }
+.btn--brass { background: var(--brass); color: var(--ivory); box-shadow: var(--shadow-sm); }
 .btn--brass:hover { background: var(--brass-deep); color: var(--ivory); box-shadow: var(--shadow-md); }
+.btn--gold { background: var(--gold-cta); color: var(--ink); box-shadow: var(--shadow-sm); }
+.btn--gold:hover { background: var(--gold-cta-deep); color: var(--ivory); box-shadow: var(--shadow-md); }
 .btn--whatsapp { background: var(--whatsapp); color: var(--ivory); box-shadow: var(--shadow-sm); }
 .btn--whatsapp:hover { background: var(--whatsapp-deep); box-shadow: var(--shadow-md); }
 .btn--ghost { border-color: var(--ink); color: var(--ink); }
@@ -247,26 +251,24 @@ main > section {
    ========================================================================== */
 .hero {
   position: relative;
-  max-width: none !important;
-  padding: 0 !important;
-  min-height: 88vh;
-  display: flex; flex-direction: column; justify-content: center;
   overflow: hidden;
-  color: var(--ivory);
-}
-.hero__bg { position: absolute; inset: 0; z-index: 0; }
-.hero__bg img { width: 100%; height: 100%; object-fit: cover; }
-.hero__scrim {
-  position: absolute; inset: 0; z-index: 1;
   background:
-    radial-gradient(ellipse 60% 50% at 75% 30%, rgba(201,154,61,0.16) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(74,22,32,0.78) 0%, rgba(74,22,32,0.55) 45%, rgba(74,22,32,0.92) 100%);
+    radial-gradient(ellipse 70% 60% at 85% 0%, var(--brass-tint) 0%, transparent 60%),
+    var(--ivory);
 }
-.hero__content {
+.hero__inner {
   position: relative; z-index: 2;
   max-width: var(--container); width: 100%; margin: 0 auto;
-  padding: 8rem 1.5rem 3rem;
+  padding: 6.5rem 1.5rem 2.5rem;
+  display: grid; gap: 2.4rem; align-items: center;
 }
+.hero__photo {
+  position: relative;
+  border-radius: 24px; overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: var(--shadow-lg);
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; }
 .hero__content--enter {
   opacity: 0; transform: translateY(22px);
   animation: heroContentEnter 1s var(--ease-premium) 0.15s forwards;
@@ -275,14 +277,17 @@ main > section {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Floating availability badge */
+@media (min-width: 900px) {
+  .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; padding-top: 8rem; padding-bottom: 4rem; }
+}
+
+/* Floating availability badge — sits on the photo itself */
 .hero__badge {
   position: absolute; z-index: 3;
-  top: 6.5rem; right: 1.5rem;
-  display: flex; align-items: center; gap: 0.5rem;
+  left: 1rem; right: 1rem; bottom: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.6rem 1.1rem; border-radius: 999px;
   font-family: var(--font-mono); font-size: 0.76rem;
-  max-width: 220px;
 }
 .hero__badge-dot {
   position: relative;
@@ -298,59 +303,55 @@ main > section {
   0% { transform: scale(0.5); opacity: 0.9; }
   100% { transform: scale(1.8); opacity: 0; }
 }
-@media (max-width: 640px) {
-  .hero__badge { top: auto; bottom: 1.2rem; right: 1rem; left: 1rem; max-width: none; justify-content: center; }
-}
 
 /* Scroll indicator */
 .hero__scroll {
-  position: absolute; z-index: 2; bottom: 1.6rem; left: 50%;
-  transform: translateX(-50%);
-  color: rgba(247,243,234,0.7);
+  position: relative; z-index: 2;
+  display: flex; justify-content: center;
+  margin: 0 auto 1.6rem; width: fit-content;
+  color: var(--muted);
   animation: heroScrollBounce 2.2s var(--ease-premium) infinite;
   transition: color .2s ease;
 }
-.hero__scroll:hover { color: var(--ivory); }
+.hero__scroll:hover { color: var(--ink); }
 @keyframes heroScrollBounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
 }
 .hero__title {
-  font-size: clamp(2.6rem, 7vw, 4.6rem);
-  font-weight: 600; color: var(--ivory); max-width: 16ch;
+  font-size: clamp(2.2rem, 5.6vw, 3.4rem);
+  font-weight: 600; color: var(--ink); max-width: 16ch;
   letter-spacing: -0.015em;
 }
-.hero__title em { font-style: italic; color: var(--brass); }
-.hero__sub { max-width: 48ch; margin: 1.6rem 0 2.2rem; color: rgba(247,243,234,0.82); font-size: 1.08rem; }
+.hero__title em { font-style: italic; font-family: var(--font-display); font-weight: 400; color: var(--brass-deep); display: block; font-size: 0.62em; margin-bottom: 0.15em; }
+.hero__sub { max-width: 48ch; margin: 1.4rem 0 2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
 .hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-.hero__trust { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
-.hero__trust-item {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  font-family: var(--font-mono); font-size: 0.74rem; color: rgba(247,243,234,0.85);
-  padding: 0.35rem 0.8rem; border-radius: 999px;
-  background: rgba(247,243,234,0.08); border: 1px solid rgba(247,243,234,0.2);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+.hero__trust { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.pricing-badge--link {
+  cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
-.hero__trust-item::before { content: "✓"; color: var(--brass); font-weight: 700; }
+.pricing-badge--link::before { content: "💬"; }
+.pricing-badge--link:hover { background: var(--whatsapp); color: var(--ivory); }
 
 /* Countdown badge (Phase 3 — campaigns only, hidden by default) */
 .countdown-badge {
-  display: inline-flex; width: fit-content;
+  width: fit-content;
   font-family: var(--font-mono); font-size: 0.8rem;
   color: var(--ink); background: var(--brass-tint);
   border-radius: 999px; padding: 0.45rem 1rem;
   margin: 0 0 1.4rem;
 }
+.countdown-badge:not([hidden]) { display: inline-flex; }
 
 .hero__meta {
   position: relative; z-index: 2;
   max-width: var(--container); width: 100%; margin: 0 auto;
   padding: 1.8rem 1.5rem 2.4rem;
   display: flex; gap: 2.4rem; flex-wrap: wrap;
-  border-top: 1px solid rgba(247,243,234,0.18);
+  border-top: 1px solid var(--line);
 }
-.hero__meta .num { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 1.2rem; color: var(--brass); }
-.hero__meta .label { display: block; font-size: 0.82rem; color: rgba(247,243,234,0.72); margin-top: 0.2rem; }
+.hero__meta .num { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 1.2rem; color: var(--brass-deep); }
+.hero__meta .label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
 
 /* ---- hero decoration (Phase 2 — festival/campaign only, off by default) ---
    Pure CSS, no extra DOM per effect. theme-engine.js only ever toggles one
@@ -460,11 +461,13 @@ main > section {
    A brief, infrequent sheen (not a constant loop) on the primary CTA —
    GPU-only (transform), scoped to any active campaign via the existing
    data-theme attribute, so it needs no per-campaign CSS. */
-body[data-theme^="campaign-"] .btn--brass {
+body[data-theme^="campaign-"] .btn--brass,
+body[data-theme^="campaign-"] .btn--gold {
   position: relative;
   overflow: hidden;
 }
-body[data-theme^="campaign-"] .btn--brass::after {
+body[data-theme^="campaign-"] .btn--brass::after,
+body[data-theme^="campaign-"] .btn--gold::after {
   content: "";
   position: absolute; top: 0; left: 0;
   width: 40%; height: 100%;
@@ -475,6 +478,76 @@ body[data-theme^="campaign-"] .btn--brass::after {
 @keyframes ctaShimmer {
   0%, 15% { transform: translateX(-250%) skewX(-20deg); }
   35%, 100% { transform: translateX(350%) skewX(-20deg); }
+}
+
+/* ==========================================================================
+   Our Services (highlights)
+   ========================================================================== */
+.services__grid {
+  display: grid; grid-template-columns: 1fr; gap: 2.2rem;
+}
+.service-card {
+  position: relative;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: visible;
+  padding-bottom: 1.6rem;
+  transition: box-shadow .4s var(--ease-premium), transform .4s var(--ease-premium);
+}
+.service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.service-card__photo {
+  border-radius: var(--radius) var(--radius) 0 0; overflow: hidden;
+  aspect-ratio: 16/10;
+}
+.service-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+.service-card__icon {
+  position: relative; z-index: 1;
+  width: 52px; height: 52px; margin: -26px auto 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card); border-radius: 50%;
+  box-shadow: var(--shadow-md); color: var(--brass-deep);
+}
+.service-card h3 { text-align: center; font-size: 1.1rem; font-weight: 600; margin: 0 1.4rem 0.5rem; }
+.service-card p { text-align: center; font-size: 0.88rem; color: var(--muted); margin: 0 1.4rem 1rem; line-height: 1.6; }
+.service-card__link {
+  display: block; text-align: center;
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+  color: var(--brass-deep); letter-spacing: 0.02em;
+}
+.service-card__link:hover { color: var(--brass); }
+
+@media (min-width: 800px) {
+  .services__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ==========================================================================
+   About Us
+   ========================================================================== */
+.about { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+.about__inner {
+  display: grid; grid-template-columns: 1fr; gap: 0;
+  max-width: none;
+}
+.about__text {
+  padding: var(--space-xl) 1.5rem;
+  background: var(--brass-tint);
+}
+.about__text .eyebrow { justify-content: flex-start; }
+.about__text h2 { font-size: clamp(2rem, 3.8vw, 2.7rem); font-weight: 600; margin-bottom: 1.1rem; }
+.about__text > p { color: var(--muted); max-width: 46ch; line-height: 1.7; margin-bottom: 1.8rem; }
+.about__facts {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem;
+  margin-bottom: 2rem; max-width: 420px;
+}
+.about__fact { display: flex; flex-direction: column; gap: 0.5rem; }
+.about__fact svg { color: var(--brass-deep); }
+.about__fact span { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.about__photo { aspect-ratio: 4/3; }
+.about__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (min-width: 900px) {
+  .about__inner { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .about__text { padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .about__photo { aspect-ratio: auto; }
 }
 
 /* ==========================================================================
@@ -580,8 +653,8 @@ body[data-theme^="campaign-"] .btn--brass::after {
 .amenities {
   position: relative;
   background:
-    radial-gradient(ellipse 70% 60% at 15% 10%, rgba(201,154,61,0.07) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 90% 90%, rgba(74,22,32,0.04) 0%, transparent 55%);
+    radial-gradient(ellipse 70% 60% at 15% 10%, rgba(108,79,160,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 90%, rgba(36,42,94,0.04) 0%, transparent 55%);
 }
 .amenity-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem;
@@ -863,4 +936,36 @@ body[data-theme^="campaign-"] .footer::before {
   .lightbox__close { top: 1rem; right: 1rem; width: 38px; height: 38px; }
   .lightbox__nav--prev { left: 0.5rem; }
   .lightbox__nav--next { right: 0.5rem; }
+}
+
+/* ==========================================================================
+   Sticky mobile CTA bar — WhatsApp + Call, always reachable while scrolling.
+   Mobile only (matches nav's own CTA on desktop); minimum 52px touch
+   targets per the brief. Respects iOS safe-area-inset for notch devices.
+   ========================================================================== */
+.sticky-cta {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+  padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.7rem;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(36,42,94,0.08);
+}
+.sticky-cta__btn {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 52px;
+  border-radius: 999px;
+  font-family: var(--font-body); font-weight: 600; font-size: 0.95rem;
+  transition: transform .2s var(--ease-premium);
+}
+.sticky-cta__btn:active { transform: scale(0.97); }
+.sticky-cta__btn--whatsapp { background: var(--whatsapp); color: var(--ivory); }
+.sticky-cta__btn--call { background: var(--ink); color: var(--ivory); }
+
+@media (max-width: 880px) {
+  .sticky-cta { display: flex; }
+  body { padding-bottom: 76px; } /* clearance so the footer isn't covered */
 }

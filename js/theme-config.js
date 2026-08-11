@@ -38,17 +38,19 @@
 
     // Flat CSS-custom-property map. Key "brass-deep" -> --brass-deep.
     vars: {
-      ink: "#4A1620",
-      brass: "#C99A3D",
-      "brass-deep": "#A17A2A",
-      "brass-tint": "#F3E7C9",
-      ivory: "#F7F3EA",
-      charcoal: "#2A2620",
-      line: "#E3DCC9",
+      ink: "#242A5E",
+      brass: "#6C4FA0",
+      "brass-deep": "#533C7D",
+      "brass-tint": "#ECE4F5",
+      ivory: "#F7F8FA",
+      charcoal: "#24262E",
+      line: "#E4E6ED",
       card: "#FFFFFF",
-      muted: "#75705F",
+      muted: "#6B6F7D",
       whatsapp: "#3E8C5A",
       "whatsapp-deep": "#2E6E45",
+      "gold-cta": "#D4A94C",
+      "gold-cta-deep": "#B38A38",
 
       "font-display": "'Fraunces', serif",
       "font-body": "'Manrope', sans-serif",

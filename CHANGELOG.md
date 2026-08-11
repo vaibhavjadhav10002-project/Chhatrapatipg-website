@@ -644,3 +644,92 @@
   engine regression clean (default theme colors, all 8 admin modules);
   animation-property audit re-run clean across every `@keyframes` block
   in the file.
+
+## Phase 25 — Palette Pivot (Indigo/Purple/Gold) + Real Bugs Found via Screenshots (2026-08-01)
+
+- **Re-themed again**, this time to deep royal indigo (`--ink`) + rich
+  purple accent (`--brass`, still the theme-varying trio used by all 57
+  themes) + a new **constant** `--gold-cta` token reserved only for the
+  two most important CTAs (hero primary button, nav "Book a visit") —
+  per "gold only for important CTAs, never make the site colorful."
+  Background shifted from warm cream to a cooler off-white
+  (`--ivory: #F7F8FA`) to suit the indigo/purple direction better.
+  `theme-config.js`'s `default` theme kept in sync as always.
+- Restructured the hero to explicitly answer the brief's key questions
+  as trust pills: Near MS University, No hidden charges, Electricity &
+  gas billed separately, and a tappable WhatsApp-enquiry pill. **Did not
+  add "Boys PG"** — that contradicts the site's actual established fact
+  (Males & Females), flagged to the owner rather than silently changed.
+- Added a sticky mobile WhatsApp + Call bar (52px touch targets, safe-
+  area-aware for notched phones), shown only ≤880px width, with body
+  padding added so it never covers the footer.
+- **Three real bugs found by actually screenshotting the site (not just
+  DOM/JS assertions) and fixed**:
+  1. The countdown badge (`#countdownBadge`) rendered as a visible empty
+     pill even when `hidden` — its CSS unconditionally set
+     `display: inline-flex`, which overrode the browser's native
+     `[hidden]` behavior. Fixed with a `:not([hidden])` guard.
+  2. The floating hero availability badge overlapped the hero's bottom
+     stat row on mobile once the hero grew taller than one viewport
+     (from several phases' worth of added content). Fixed by reserving
+     clearance in `.hero__meta`'s bottom padding on mobile.
+  3. That same fix initially failed to apply due to a **CSS source-order
+     bug** — the override was placed earlier in the file than the base
+     rule it needed to beat, so the later, unconditional base rule won
+     the cascade despite the media query matching. Fixed by moving the
+     override to after the base rule.
+- **Verified**: all fixes confirmed via direct `getBoundingClientRect()`
+  measurement (not just visual inspection) before/after; full engine
+  regression clean (57 themes, 8 admin modules, default theme colors
+  match CSS); screenshot methodology itself required two rounds of
+  fixes (sticky nav/CTA bar artifacts during Playwright's tall-element
+  scroll-stitching, and `vh`-based hero sizing distorting when viewport
+  height was artificially inflated for capture) — documented so future
+  screenshot sessions don't repeat them.
+
+## Phase 26 — Hero rebuilt as split layout + new "Our Services" section (2026-08-01)
+
+- **Hero fully rebuilt** to actually match the reference's structure
+  (previous phase only changed colors, kept the old full-bleed-photo
+  layout — this phase rebuilds the layout itself): light background,
+  rounded real-photo panel + script-style accent line ("Comfortable
+  and") above a bold headline, on a two-column grid (stacked on mobile,
+  side-by-side ≥900px) — same spirit as the reference, our own real
+  content/photos, not copied.
+  - The floating availability badge now sits directly on the photo
+    (bottom overlay), which also structurally fixes last phase's
+    badge/stats-row overlap bug — there's no longer a
+    separately-floating badge competing for space with page content.
+  - Trust pills reuse the existing `.pricing-badge` class instead of a
+    separate hero-specific style (removes ~15 lines of near-duplicate
+    CSS that existed only because the old dark-background hero needed
+    different colors than the light-background pricing badges).
+- **New "Our Services" section** (between Hero and Rooms): 3 cards,
+  each with a real photo, an overlapping circular icon badge, heading,
+  description, and a "Learn more" link to the relevant section —
+  Fully Furnished Rooms, High-speed WiFi, Nutritious Meals. Content
+  reuses real, already-established facts (same copy as the Amenities
+  cards) — no new claims invented.
+- **Verified**: HTML tag balance re-checked (div/section/article all
+  matched); full engine regression clean (theme resolves correctly, all
+  8 admin modules load) — theme-engine.js was not touched, only
+  `index.html` and `css/style.css`. Screenshotted both mobile (390px)
+  and desktop (1440px) to confirm the stacked→side-by-side behavior
+  works as intended.
+
+## Phase 27 — "About Us" split section (2026-08-01)
+
+- Added the reference's remaining structural section: text panel (on a
+  soft purple-tinted background) + 4 icon facts + CTA on one side, a
+  real photo full-bleed on the other — stacked on mobile, side-by-side
+  edge-to-edge ≥900px. Placed between Services and Rooms.
+- All 4 "facts" (24×7 Security, CCTV Surveillance, Power Backup, Prime
+  Location) reuse already-established real claims — same content
+  already shown in Amenities, same icon style, no new claims invented.
+  Photo reuses an existing real interior shot (no exterior building
+  photo yet — still pending from the owner, per README).
+- **Verified**: CSS brace-balanced; HTML div/section counts matched;
+  full engine regression clean. Screenshotted both mobile and desktop —
+  confirmed the full-bleed edge-to-edge photo behaves correctly at both
+  sizes and the section correctly breaks out of the sitewide
+  `max-width` container (only section on the page that does, by design).
