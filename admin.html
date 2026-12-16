@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Chhatrapati PG admin</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#fdf8f2;color:#2a1608}main{max-width:980px;margin:auto;padding:16px}h1{font-size:1.3rem}input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #d9c3a8}button{background:#c8742b;color:#fff;border:0;cursor:pointer}.card{background:#fff;border:1px solid #ecdcc8;border-radius:14px;padding:14px;margin:12px 0}table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #ecdcc8;text-align:left;font-size:.9rem;vertical-align:top}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.w{overflow-x:auto}</style></head><body><main>
+<h1>Chhatrapati PG admin</h1>
+<div class="card" id="login"><div class="row"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Log in</button></div><p id="msg"></p></div>
+<div id="app" hidden>
+<div class="card"><b>Beds available</b><div class="row"><label>Girls <input id="ag" type="number" min="0" style="width:80px"></label><label>Boys <input id="ab" type="number" min="0" style="width:80px"></label><button id="sa">Save</button><small>Leave empty to hide the badge on the site.</small></div></div>
+<div class="card"><div class="row"><b>Leads</b><select id="fl"></select><button id="rf">Refresh</button><button id="out">Log out</button></div><div class="w"><table id="t"></table></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var SB_URL='',SB_KEY='',ST=['new','called','visited','joined','lost'];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+if(!SB_URL)$('msg').textContent='Set SB_URL and SB_KEY at the top of this file first.';
+var db=window.supabase.createClient(SB_URL||'https://example.supabase.co',SB_KEY||'anon');
+$('fl').innerHTML='<option value="">All</option>'+ST.map(function(s){return '<option>'+s+'</option>'}).join('');
+function start(){$('login').hidden=true;$('app').hidden=false;loadAvail();loadLeads()}
+$('in').onclick=function(){db.auth.signInWithPassword({email:$('em').value,password:$('pw').value}).then(function(r){if(r.error)$('msg').textContent=r.error.message;else start()})};
+$('out').onclick=function(){db.auth.signOut().then(function(){location.reload()})};
+db.auth.getSession().then(function(r){if(r.data&&r.data.session)start()});
+function loadAvail(){db.from('availability').select('key,value').then(function(r){(r.data||[]).forEach(function(x){$(x.key==='girls'?'ag':'ab').value=x.value==null?'':x.value})})}
+$('sa').onclick=function(){db.from('availability').upsert([{key:'girls',value:$('ag').value===''?null:+$('ag').value},{key:'boys',value:$('ab').value===''?null:+$('ab').value}]).then(function(r){alert(r.error?r.error.message:'Saved')})};
+function loadLeads(){var q=db.from('leads').select('*').order('created_at',{ascending:false}).limit(200);if($('fl').value)q=q.eq('status',$('fl').value);
+q.then(function(r){if(r.error){$('t').innerHTML='<tr><td>'+esc(r.error.message)+'</td></tr>';return}
+$('t').innerHTML='<tr><th>When</th><th>Lead</th><th>Wants</th><th>Status</th></tr>'+r.data.map(function(x){var ph=esc(x.phone);return '<tr><td>'+new Date(x.created_at).toLocaleString('en-IN')+'</td><td><b>'+esc(x.name)+'</b><br><a href="tel:'+ph+'">'+ph+'</a> | <a href="https://wa.me/91'+ph+'" target="_blank">WhatsApp</a></td><td>'+esc(x.preference)+', '+esc(x.room_type)+'<br>Visit: '+esc(x.visit_day)+'<br><small>'+esc(x.page)+(/gclid/.test(x.query||'')?' (Google ad)':'')+'</small></td><td><select data-id="'+x.id+'">'+ST.map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('');
+$('t').querySelectorAll('select').forEach(function(s){s.onchange=function(){db.from('leads').update({status:s.value}).eq('id',s.dataset.id).then(function(r){if(r.error)alert(r.error.message)})}})})}
+$('fl').onchange=$('rf').onclick=loadLeads;
+</script></main></body></html>
